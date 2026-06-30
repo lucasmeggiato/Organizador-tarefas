@@ -4,8 +4,8 @@
 // Cole aqui os dados do seu projeto Supabase.
 // Use a chave publishable/anon. Nunca use service_role no front-end.
 
-const SUPABASE_URL = 'COLE_AQUI_SUA_URL_DO_SUPABASE';
-const SUPABASE_KEY = 'COLE_AQUI_SUA_CHAVE_PUBLISHABLE_DO_SUPABASE';
+const SUPABASE_URL = 'https://vzxnztnubcoamfwmymjd.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_I18WKx0810atkQwDAjoK-g_VjE9vzti';
 
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
