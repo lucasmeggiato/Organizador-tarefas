@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCO - Central de Segurança</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="toast" class="toast"></div>
+
+    <div class="dashboard">
+        <header class="painel-header">
+            <div class="header-titulo">
+                <h1>CCO - REGISTRO DE TAREFAS</h1>
+                <span class="status-sistema">SISTEMA ONLINE</span>
+            </div>
+
+            <div class="relogio" id="relogio-digital">00:00:00</div>
+        </header>
+
+        <section class="estatisticas">
+            <div class="card-stat">
+                <h3>Total Registrado</h3>
+                <p id="stat-total">0</p>
+            </div>
+
+            <div class="card-stat alerta">
+                <h3>Atenção / Alta</h3>
+                <p id="stat-alta">0</p>
+            </div>
+
+            <div class="card-stat concluido">
+                <h3>Resolvidas</h3>
+                <p id="stat-resolvidas">0</p>
+            </div>
+        </section>
+
+        <section class="painel-controle no-print">
+            <div class="input-group">
+                <input type="text" id="nova-tarefa" placeholder="Digite a tarefa...">
+
+                <input type="text" id="local-tarefa" placeholder="Digite o complemento...">
+
+                <select id="prioridade-tarefa">
+                    <option value="Rotina">Rotina 🟢</option>
+                    <option value="Atenção">Atenção 🟡</option>
+                    <option value="Urgente">Urgente 🔴</option>
+                </select>
+
+                <button id="btn-adicionar">REGISTRAR</button>
+            </div>
+
+            <div class="ferramentas-admin">
+                <div class="filtros">
+                    <button class="btn-filtro ativo" data-filtro="todas">Todas</button>
+                    <button class="btn-filtro" data-filtro="pendentes">Em Andamento</button>
+                    <button class="btn-filtro" data-filtro="concluidas">Finalizadas</button>
+                </div>
+
+                <div class="search-group">
+                    <input type="text" id="busca-tarefa" placeholder="Pesquisar registro...">
+                    <button id="btn-limpar-busca" class="btn-icone" style="display:none;" title="Limpar busca">✕</button>
+                </div>
+
+                <div class="ordenacao">
+                    <select id="ordenar-por">
+                        <option value="recentes">Mais recentes</option>
+                        <option value="prioridade-alta">Prioridade Alta → Baixa</option>
+                        <option value="prioridade-baixa">Prioridade Baixa → Alta</option>
+                    </select>
+                </div>
+
+                <div class="data-filtro">
+                    <input type="date" id="filtro-data" title="Filtrar por data específica">
+                    <button id="btn-limpar-data" class="btn-icone" style="display:none;" title="Limpar filtro de data">✕</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="contador-registros" class="contador-registros"></div>
+
+        <ul id="lista-tarefas"></ul>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
